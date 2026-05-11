@@ -1,0 +1,1292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>RePaws — Brand Identity System</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --leaf:    #2D6A4F;
+    --leaf-lt: #40916C;
+    --leaf-dk: #1B4332;
+    --pine:    #081C15;
+    --sage:    #74C69D;
+    --mist:    #D8F3DC;
+    --cream:   #F8F4EC;
+    --sand:    #EDE8DB;
+    --gold:    #C8963C;
+    --clay:    #C77B3D;
+    --petal:   #FAE8D4;
+    --charcoal:#2C2C2A;
+    --ink:     #1A1A18;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.65;
+  }
+
+  /* ── COVER ── */
+  .cover {
+    min-height: 100vh;
+    background: var(--pine);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    position: relative;
+  }
+  .cover-left {
+    padding: 80px 64px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    z-index: 2;
+  }
+  .cover-label {
+    font-size: 11px;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 500;
+  }
+  .cover-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(60px, 8vw, 96px);
+    color: var(--cream);
+    line-height: .95;
+    margin: 48px 0 24px;
+  }
+  .cover-title span { color: var(--sage); font-style: italic; }
+  .cover-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 22px;
+    color: var(--sage);
+    letter-spacing: .02em;
+    margin-bottom: 40px;
+  }
+  .cover-meta {
+    font-size: 12px;
+    color: rgba(255,255,255,.35);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+  .cover-right {
+    position: relative;
+    overflow: hidden;
+  }
+  .cover-pattern {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 96px 64px; max-width: 1100px; margin: 0 auto; }
+  .section-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .section-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 28px;
+    height: 2px;
+    background: var(--leaf);
+    border-radius: 2px;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(36px, 5vw, 52px);
+    color: var(--pine);
+    line-height: 1.05;
+    margin-bottom: 16px;
+  }
+  .section-sub {
+    color: #666;
+    font-size: 16px;
+    max-width: 560px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+  hr.divider {
+    border: none;
+    height: 1px;
+    background: var(--sand);
+    margin: 0 64px;
+  }
+
+  /* ── LOGO SECTION ── */
+  .logo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+  }
+  .logo-box {
+    border-radius: 16px;
+    padding: 56px 48px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 40px;
+  }
+  .logo-box.on-light { background: var(--cream); border: 1px solid var(--sand); }
+  .logo-box.on-dark  { background: var(--pine); }
+  .logo-box.on-green { background: var(--leaf); }
+  .logo-box.on-sage  { background: var(--mist); border: 1px solid #b7e4c7; }
+  .logo-label {
+    font-size: 11px;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 99px;
+  }
+  .on-light .logo-label, .on-sage .logo-label { color: var(--leaf); background: rgba(45,106,79,.1); }
+  .on-dark .logo-label, .on-green .logo-label  { color: var(--sage); background: rgba(116,198,157,.15); }
+
+  /* ── LOGO SVG ── */
+  .logo-lockup { display: flex; align-items: center; gap: 16px; }
+  .logo-mark svg { width: 56px; height: 56px; }
+  .logo-wordmark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 40px;
+    line-height: 1;
+    letter-spacing: -.01em;
+  }
+  .logo-tagline-lock {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    font-weight: 400;
+    margin-top: 4px;
+    padding-left: 72px;
+  }
+  .on-light .logo-wordmark, .on-sage .logo-wordmark { color: var(--pine); }
+  .on-dark .logo-wordmark  { color: var(--cream); }
+  .on-green .logo-wordmark { color: var(--cream); }
+  .on-light .logo-tagline-lock, .on-sage .logo-tagline-lock { color: var(--leaf-lt); }
+  .on-dark .logo-tagline-lock  { color: var(--sage); }
+  .on-green .logo-tagline-lock { color: var(--mist); }
+
+  /* Icon mark variations */
+  .icon-only-row {
+    display: flex;
+    gap: 32px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .icon-only-row .icon-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    font-size: 11px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: #888;
+  }
+
+  /* ── COLOR SECTION ── */
+  .color-section { background: var(--sand); border-radius: 24px; padding: 64px; }
+  .palette-primary {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 0;
+    border-radius: 16px;
+    overflow: hidden;
+    height: 220px;
+    margin-bottom: 32px;
+  }
+  .swatch {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 20px;
+    position: relative;
+  }
+  .swatch-name  { font-weight: 600; font-size: 14px; margin-bottom: 2px; }
+  .swatch-hex   { font-size: 12px; opacity: .7; letter-spacing: .06em; font-family: 'DM Mono', monospace; }
+  .swatch-desc  { font-size: 11px; opacity: .6; margin-top: 4px; }
+
+  .palette-secondary {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+  }
+  .swatch-sm {
+    height: 80px;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 10px 12px;
+  }
+  .swatch-sm .swatch-name  { font-size: 12px; font-weight: 500; }
+  .swatch-sm .swatch-hex   { font-size: 10px; opacity: .7; letter-spacing: .05em; }
+
+  /* ── TYPOGRAPHY ── */
+  .type-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 48px;
+  }
+  .type-card {
+    background: #fff;
+    border: 1px solid var(--sand);
+    border-radius: 16px;
+    padding: 40px;
+  }
+  .type-meta {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .scale-row {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 28px;
+    border-top: 1px solid var(--sand);
+    padding-top: 28px;
+  }
+  .scale-item {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .scale-label { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: .1em; }
+
+  /* ── VOICE ── */
+  .voice-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .voice-card {
+    border-radius: 14px;
+    padding: 32px;
+    border: 1px solid transparent;
+  }
+  .voice-card.do   { background: #f0faf4; border-color: #b7e4c7; }
+  .voice-card.dont { background: #fdf2f2; border-color: #fac8c8; }
+  .voice-badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    padding: 4px 12px;
+    border-radius: 99px;
+    margin-bottom: 16px;
+  }
+  .do   .voice-badge { background: #b7e4c7; color: var(--leaf-dk); }
+  .dont .voice-badge { background: #fac8c8; color: #7a2020; }
+  .voice-card p { font-size: 14px; line-height: 1.65; color: var(--charcoal); }
+  .voice-card cite { display: block; margin-top: 10px; font-size: 13px; color: #888; font-style: italic; }
+
+  .voice-pillars {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 48px;
+  }
+  .pillar {
+    background: #fff;
+    border: 1px solid var(--sand);
+    border-radius: 14px;
+    padding: 28px 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .pillar::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--leaf);
+    border-radius: 99px 99px 0 0;
+  }
+  .pillar-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: var(--mist);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .pillar-title { font-weight: 600; font-size: 15px; margin-bottom: 6px; color: var(--pine); }
+  .pillar-desc  { font-size: 13px; color: #777; line-height: 1.6; }
+
+  /* ── PACKAGING / DIELINE ── */
+  .dieline-wrap {
+    background: #fff;
+    border: 1px solid var(--sand);
+    border-radius: 20px;
+    padding: 56px;
+    margin-bottom: 32px;
+  }
+  .dieline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 48px;
+  }
+  .dieline-desc { font-size: 14px; color: #666; max-width: 420px; line-height: 1.7; }
+  .sku-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 40px;
+  }
+  .sku-tab {
+    padding: 8px 20px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all .2s;
+  }
+  .sku-tab.active     { background: var(--pine); color: #fff; border-color: var(--pine); }
+  .sku-tab:not(.active) { background: transparent; color: var(--charcoal); border-color: var(--sand); }
+  .sku-tab:not(.active):hover { border-color: var(--leaf); color: var(--leaf); }
+
+  .packaging-stage {
+    display: none;
+  }
+  .packaging-stage.visible { display: block; }
+
+  .pkg-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .pkg-specs {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .spec-block {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .spec-block h4 {
+    font-size: 11px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--leaf);
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .spec-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    padding: 4px 0;
+    border-bottom: 1px solid var(--sand);
+    color: var(--charcoal);
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-row span { color: var(--pine); font-weight: 500; }
+
+  /* ── DIELINE SVG area ── */
+  .dieline-svg-wrap {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 32px;
+    overflow: hidden;
+  }
+
+  /* ── PRINT SPECS ── */
+  .print-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 32px;
+  }
+  .print-card {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 24px;
+  }
+  .print-card h4 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: .14em;
+    color: var(--leaf);
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .print-card p  { font-size: 13px; line-height: 1.65; color: var(--charcoal); }
+  .print-card ul { padding-left: 16px; font-size: 13px; color: var(--charcoal); }
+  .print-card li { margin-bottom: 4px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--pine);
+    color: rgba(255,255,255,.5);
+    padding: 40px 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    letter-spacing: .06em;
+  }
+  footer .foot-brand {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    color: var(--cream);
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ COVER ══ -->
+<div class="cover">
+  <div class="cover-left">
+    <div class="cover-label">Brand Identity System · v1.0 · D3 Deliverable</div>
+    <div>
+      <div class="cover-title">Re<span>Paws</span></div>
+      <div class="cover-tagline">"Waste less, shine more."</div>
+      <div style="font-size:14px; color:rgba(255,255,255,.55); max-width:380px; line-height:1.8;">
+        Sustainable pet care powered by pineapple bromelain &amp; soapberry saponin.
+        Grown in Vietnam. Loved in the US.
+      </div>
+    </div>
+    <div class="cover-meta">RPW-2025-PMF-01 · GreenLeaf Vietnam JSC × ECOSOI Vietnam</div>
+  </div>
+
+  <div class="cover-right">
+    <div class="cover-pattern">
+      <!-- Decorative botanical pattern -->
+      <svg width="100%" height="100%" viewBox="0 0 520 700" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+        <!-- Background circles -->
+        <circle cx="400" cy="120" r="280" fill="#1B4332" opacity=".6"/>
+        <circle cx="100" cy="600" r="200" fill="#2D6A4F" opacity=".4"/>
+
+        <!-- Large paw print centered -->
+        <g transform="translate(260,350)" opacity=".9">
+          <!-- Main pad -->
+          <ellipse cx="0" cy="60" rx="70" ry="80" fill="#40916C"/>
+          <!-- Toe pads -->
+          <ellipse cx="-64" cy="-20" rx="28" ry="34" fill="#40916C"/>
+          <ellipse cx="-22" cy="-72" rx="26" ry="32" fill="#40916C"/>
+          <ellipse cx="22" cy="-72" rx="26" ry="32" fill="#40916C"/>
+          <ellipse cx="64" cy="-20" rx="28" ry="34" fill="#40916C"/>
+        </g>
+
+        <!-- Leaf shapes scattered -->
+        <g transform="translate(80,200) rotate(-30)" opacity=".35">
+          <ellipse cx="0" cy="0" rx="18" ry="46" fill="#74C69D"/>
+        </g>
+        <g transform="translate(420,480) rotate(40)" opacity=".3">
+          <ellipse cx="0" cy="0" rx="14" ry="38" fill="#74C69D"/>
+        </g>
+        <g transform="translate(160,520) rotate(15)" opacity=".25">
+          <ellipse cx="0" cy="0" rx="22" ry="56" fill="#52B788"/>
+        </g>
+        <g transform="translate(460,200) rotate(-50)" opacity=".3">
+          <ellipse cx="0" cy="0" rx="16" ry="42" fill="#52B788"/>
+        </g>
+
+        <!-- Pineapple dots pattern -->
+        <g opacity=".2">
+          <circle cx="60" cy="80" r="5" fill="#74C69D"/>
+          <circle cx="95" cy="55" r="4" fill="#74C69D"/>
+          <circle cx="130" cy="90" r="5" fill="#74C69D"/>
+          <circle cx="440" cy="600" r="6" fill="#74C69D"/>
+          <circle cx="480" cy="570" r="4" fill="#74C69D"/>
+          <circle cx="400" cy="630" r="5" fill="#74C69D"/>
+          <circle cx="300" cy="100" r="4" fill="#74C69D"/>
+          <circle cx="340" cy="130" r="6" fill="#74C69D"/>
+        </g>
+
+        <!-- Ring decoration -->
+        <circle cx="260" cy="350" r="160" fill="none" stroke="#52B788" stroke-width="1" opacity=".25"/>
+        <circle cx="260" cy="350" r="200" fill="none" stroke="#52B788" stroke-width=".5" opacity=".15"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ══ LOGO SECTION ══ -->
+<section>
+  <div class="section-eyebrow">01 · Logo System</div>
+  <h2>The mark &amp; wordmark</h2>
+  <p class="section-sub">The RePaws logo combines a stylized paw mark with a clean serif wordmark. Always maintain clear space equal to the height of the "R" on all sides.</p>
+
+  <div class="logo-grid">
+    <!-- Light background -->
+    <div class="logo-box on-light">
+      <div class="logo-label">Primary · Light</div>
+      <div>
+        <div class="logo-lockup">
+          <div class="logo-mark">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="28" cy="34" rx="15" ry="17" fill="#2D6A4F"/>
+              <ellipse cx="14" cy="20" rx="7" ry="8.5" fill="#2D6A4F"/>
+              <ellipse cx="22" cy="10" rx="6.5" ry="8" fill="#2D6A4F"/>
+              <ellipse cx="34" cy="10" rx="6.5" ry="8" fill="#2D6A4F"/>
+              <ellipse cx="42" cy="20" rx="7" ry="8.5" fill="#2D6A4F"/>
+            </svg>
+          </div>
+          <div class="logo-wordmark">RePaws</div>
+        </div>
+        <div class="logo-tagline-lock">Waste less · Shine more</div>
+      </div>
+    </div>
+
+    <!-- Dark background -->
+    <div class="logo-box on-dark">
+      <div class="logo-label">Reversed · Dark</div>
+      <div>
+        <div class="logo-lockup">
+          <div class="logo-mark">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="28" cy="34" rx="15" ry="17" fill="#74C69D"/>
+              <ellipse cx="14" cy="20" rx="7" ry="8.5" fill="#74C69D"/>
+              <ellipse cx="22" cy="10" rx="6.5" ry="8" fill="#74C69D"/>
+              <ellipse cx="34" cy="10" rx="6.5" ry="8" fill="#74C69D"/>
+              <ellipse cx="42" cy="20" rx="7" ry="8.5" fill="#74C69D"/>
+            </svg>
+          </div>
+          <div class="logo-wordmark">RePaws</div>
+        </div>
+        <div class="logo-tagline-lock">Waste less · Shine more</div>
+      </div>
+    </div>
+
+    <!-- Green background -->
+    <div class="logo-box on-green">
+      <div class="logo-label">Brand Green</div>
+      <div>
+        <div class="logo-lockup">
+          <div class="logo-mark">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="28" cy="34" rx="15" ry="17" fill="#D8F3DC"/>
+              <ellipse cx="14" cy="20" rx="7" ry="8.5" fill="#D8F3DC"/>
+              <ellipse cx="22" cy="10" rx="6.5" ry="8" fill="#D8F3DC"/>
+              <ellipse cx="34" cy="10" rx="6.5" ry="8" fill="#D8F3DC"/>
+              <ellipse cx="42" cy="20" rx="7" ry="8.5" fill="#D8F3DC"/>
+            </svg>
+          </div>
+          <div class="logo-wordmark">RePaws</div>
+        </div>
+        <div class="logo-tagline-lock">Waste less · Shine more</div>
+      </div>
+    </div>
+
+    <!-- Mist / sage background -->
+    <div class="logo-box on-sage">
+      <div class="logo-label">Mist · Seasonal</div>
+      <div>
+        <div class="logo-lockup">
+          <div class="logo-mark">
+            <svg viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="28" cy="34" rx="15" ry="17" fill="#1B4332"/>
+              <ellipse cx="14" cy="20" rx="7" ry="8.5" fill="#1B4332"/>
+              <ellipse cx="22" cy="10" rx="6.5" ry="8" fill="#1B4332"/>
+              <ellipse cx="34" cy="10" rx="6.5" ry="8" fill="#1B4332"/>
+              <ellipse cx="42" cy="20" rx="7" ry="8.5" fill="#1B4332"/>
+            </svg>
+          </div>
+          <div class="logo-wordmark">RePaws</div>
+        </div>
+        <div class="logo-tagline-lock">Waste less · Shine more</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Icon-only row -->
+  <div style="background:#fff; border:1px solid var(--sand); border-radius:16px; padding:40px; margin-top:24px;">
+    <div class="section-eyebrow" style="margin-bottom:24px;">Icon mark · standalone usage</div>
+    <div class="icon-only-row">
+      <!-- Large on cream -->
+      <div class="icon-wrap" style="color:#999;">
+        <div style="background:var(--cream); border:1px solid var(--sand); border-radius:12px; padding:20px;">
+          <svg width="52" height="52" viewBox="0 0 56 56" fill="none">
+            <ellipse cx="28" cy="34" rx="15" ry="17" fill="#2D6A4F"/>
+            <ellipse cx="14" cy="20" rx="7" ry="8.5" fill="#2D6A4F"/>
+            <ellipse cx="22" cy="10" rx="6.5" ry="8" fill="#2D6A4F"/>
+            <ellipse cx="34" cy="10" rx="6.5" ry="8" fill="#2D6A4F"/>
+            <ellipse cx="42" cy="20" rx="7" ry="8.5" fill="#2D6A4F"/>
+          </svg>
+        </div>
+        52px
+      </div>
+      <div class="icon-wrap" style="color:#999;">
+        <div style="background:var(--pine); border-radius:12px; padding:16px;">
+          <svg width="40" height="40" viewBox="0 0 56 56" fill="none">
+            <ellipse cx="28" cy="34" rx="15" ry="17" fill="#74C69D"/>
+            <ellipse cx="14" cy="20" rx="7" ry="8.5" fill="#74C69D"/>
+            <ellipse cx="22" cy="10" rx="6.5" ry="8" fill="#74C69D"/>
+            <ellipse cx="34" cy="10" rx="6.5" ry="8" fill="#74C69D"/>
+            <ellipse cx="42" cy="20" rx="7" ry="8.5" fill="#74C69D"/>
+          </svg>
+        </div>
+        40px
+      </div>
+      <div class="icon-wrap" style="color:#999;">
+        <div style="background:var(--leaf); border-radius:10px; padding:12px;">
+          <svg width="32" height="32" viewBox="0 0 56 56" fill="none">
+            <ellipse cx="28" cy="34" rx="15" ry="17" fill="#D8F3DC"/>
+            <ellipse cx="14" cy="20" rx="7" ry="8.5" fill="#D8F3DC"/>
+            <ellipse cx="22" cy="10" rx="6.5" ry="8" fill="#D8F3DC"/>
+            <ellipse cx="34" cy="10" rx="6.5" ry="8" fill="#D8F3DC"/>
+            <ellipse cx="42" cy="20" rx="7" ry="8.5" fill="#D8F3DC"/>
+          </svg>
+        </div>
+        32px
+      </div>
+      <div class="icon-wrap" style="color:#999;">
+        <div style="background:var(--cream); border:1px solid var(--sand); border-radius:8px; padding:8px;">
+          <svg width="20" height="20" viewBox="0 0 56 56" fill="none">
+            <ellipse cx="28" cy="34" rx="15" ry="17" fill="#2D6A4F"/>
+            <ellipse cx="14" cy="20" rx="7" ry="8.5" fill="#2D6A4F"/>
+            <ellipse cx="22" cy="10" rx="6.5" ry="8" fill="#2D6A4F"/>
+            <ellipse cx="34" cy="10" rx="6.5" ry="8" fill="#2D6A4F"/>
+            <ellipse cx="42" cy="20" rx="7" ry="8.5" fill="#2D6A4F"/>
+          </svg>
+        </div>
+        20px · favicon
+      </div>
+
+      <!-- Don'ts -->
+      <div style="height:1px; width:32px; background:var(--sand);"></div>
+      <div class="icon-wrap" style="color:#c0392b; opacity:.7;">
+        <div style="background:var(--cream); border:2px dashed #f5c8c8; border-radius:10px; padding:16px; position:relative;">
+          <svg width="36" height="36" viewBox="0 0 56 56" fill="none" style="opacity:.3;">
+            <ellipse cx="28" cy="34" rx="15" ry="17" fill="#999"/>
+            <ellipse cx="14" cy="20" rx="7" ry="8.5" fill="#999"/>
+            <ellipse cx="22" cy="10" rx="6.5" ry="8" fill="#999"/>
+            <ellipse cx="34" cy="10" rx="6.5" ry="8" fill="#999"/>
+            <ellipse cx="42" cy="20" rx="7" ry="8.5" fill="#999"/>
+          </svg>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:28px;color:#e74c3c;">✕</div>
+        </div>
+        No gray/flat
+      </div>
+      <div class="icon-wrap" style="color:#c0392b; opacity:.7;">
+        <div style="background:var(--cream); border:2px dashed #f5c8c8; border-radius:10px; padding:16px; position:relative; transform:rotate(45deg);">
+          <svg width="36" height="36" viewBox="0 0 56 56" fill="none" style="opacity:.3;">
+            <ellipse cx="28" cy="34" rx="15" ry="17" fill="#2D6A4F"/>
+            <ellipse cx="14" cy="20" rx="7" ry="8.5" fill="#2D6A4F"/>
+            <ellipse cx="22" cy="10" rx="6.5" ry="8" fill="#2D6A4F"/>
+            <ellipse cx="34" cy="10" rx="6.5" ry="8" fill="#2D6A4F"/>
+            <ellipse cx="42" cy="20" rx="7" ry="8.5" fill="#2D6A4F"/>
+          </svg>
+        </div>
+        No rotation
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ COLOR SECTION ══ -->
+<section>
+  <div class="section-eyebrow">02 · Color Palette</div>
+  <h2>A forest after rain</h2>
+  <p class="section-sub">The palette draws from pineapple groves, jungle canopy, and morning mist — earthy yet vibrant. Every color has a sustainable origin story.</p>
+
+  <div class="color-section">
+    <!-- Primary swatches -->
+    <div style="font-size:11px; text-transform:uppercase; letter-spacing:.16em; color:var(--leaf-dk); font-weight:600; margin-bottom:16px;">Primary palette</div>
+    <div class="palette-primary">
+      <div class="swatch" style="background:#081C15;">
+        <div class="swatch-name" style="color:#D8F3DC;">Pine</div>
+        <div class="swatch-hex" style="color:#74C69D;">#081C15</div>
+        <div class="swatch-desc" style="color:#52B788;">Primary background</div>
+      </div>
+      <div class="swatch" style="background:#2D6A4F;">
+        <div class="swatch-name" style="color:#D8F3DC;">Leaf</div>
+        <div class="swatch-hex" style="color:#95D5B2;">#2D6A4F</div>
+        <div class="swatch-desc" style="color:#B7E4C7;">Brand primary</div>
+      </div>
+      <div class="swatch" style="background:#40916C;">
+        <div class="swatch-name" style="color:#D8F3DC;">Leaf light</div>
+        <div class="swatch-hex" style="color:#95D5B2;">#40916C</div>
+        <div class="swatch-desc" style="color:#B7E4C7;">Interactive</div>
+      </div>
+      <div class="swatch" style="background:#D8F3DC;">
+        <div class="swatch-name" style="color:#1B4332;">Mist</div>
+        <div class="swatch-hex" style="color:#2D6A4F;">#D8F3DC</div>
+        <div class="swatch-desc" style="color:#40916C;">Light accent</div>
+      </div>
+    </div>
+
+    <div style="font-size:11px; text-transform:uppercase; letter-spacing:.16em; color:var(--leaf-dk); font-weight:600; margin-bottom:16px;">Secondary &amp; neutral palette</div>
+    <div class="palette-secondary">
+      <div class="swatch-sm" style="background:#74C69D;">
+        <div class="swatch-name" style="color:#1B4332;">Sage</div>
+        <div class="swatch-hex" style="color:#2D6A4F;">#74C69D</div>
+      </div>
+      <div class="swatch-sm" style="background:#C8963C;">
+        <div class="swatch-name" style="color:#fff;">Gold</div>
+        <div class="swatch-hex" style="color:rgba(255,255,255,.7);">#C8963C</div>
+      </div>
+      <div class="swatch-sm" style="background:#C77B3D;">
+        <div class="swatch-name" style="color:#fff;">Clay</div>
+        <div class="swatch-hex" style="color:rgba(255,255,255,.7);">#C77B3D</div>
+      </div>
+      <div class="swatch-sm" style="background:#F8F4EC; border:1px solid #EDE8DB;">
+        <div class="swatch-name" style="color:#2C2C2A;">Cream</div>
+        <div class="swatch-hex" style="color:#888;">#F8F4EC</div>
+      </div>
+      <div class="swatch-sm" style="background:#EDE8DB;">
+        <div class="swatch-name" style="color:#2C2C2A;">Sand</div>
+        <div class="swatch-hex" style="color:#666;">#EDE8DB</div>
+      </div>
+    </div>
+
+    <!-- Color usage rules -->
+    <div style="margin-top:32px; display:grid; grid-template-columns:repeat(3,1fr); gap:12px;">
+      <div style="background:#fff; border-radius:12px; padding:20px;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--leaf); font-weight:600; margin-bottom:10px;">Packaging</div>
+        <div style="font-size:13px; color:var(--charcoal); line-height:1.6;">Pine background with Sage wordmark for dark SKUs. Cream with Leaf for natural/daily-use line.</div>
+      </div>
+      <div style="background:#fff; border-radius:12px; padding:20px;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--leaf); font-weight:600; margin-bottom:10px;">Digital / Amazon</div>
+        <div style="font-size:13px; color:var(--charcoal); line-height:1.6;">Cream or white background. Leaf for CTAs. Gold/Clay for highlight badges and "Subscribe &amp; Save" accents.</div>
+      </div>
+      <div style="background:#fff; border-radius:12px; padding:20px;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--leaf); font-weight:600; margin-bottom:10px;">Accessibility</div>
+        <div style="font-size:13px; color:var(--charcoal); line-height:1.6;">Pine on Cream = 14.5:1 ✓ · Leaf on Cream = 5.8:1 ✓ · Never place Sage text directly on white.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ TYPOGRAPHY ══ -->
+<section>
+  <div class="section-eyebrow">03 · Typography</div>
+  <h2>Voices of the brand</h2>
+  <p class="section-sub">Two typefaces. One warm and editorial for headlines; one clean and readable for body copy. Together they balance nature and precision.</p>
+
+  <div class="type-grid">
+    <div class="type-card">
+      <div class="type-meta">Display · Headlines</div>
+      <div style="font-family:'DM Serif Display',serif; font-size:52px; color:var(--pine); line-height:1; margin-bottom:12px;">DM Serif</div>
+      <div style="font-family:'DM Serif Display',serif; font-size:52px; color:var(--pine); line-height:1; margin-bottom:12px; font-style:italic;">Display</div>
+      <div style="font-size:13px; color:#888; margin-bottom:24px; line-height:1.6;">Use for: Product names, hero headlines, pull quotes, packaging primary text. Italic variant for tagline and accent phrases.</div>
+      <div style="font-family:'DM Serif Display',serif; font-size:18px; color:var(--leaf); font-style:italic; border-left:3px solid var(--sage); padding-left:16px; line-height:1.5;">"Waste less, shine more."</div>
+
+      <div class="scale-row">
+        <div class="scale-item"><span class="scale-label">Hero / H1</span><span style="font-family:'DM Serif Display',serif; font-size:48px; color:var(--pine); line-height:1;">RePaws</span></div>
+        <div class="scale-item"><span class="scale-label">H2</span><span style="font-family:'DM Serif Display',serif; font-size:32px; color:var(--pine);">Pet Shampoo</span></div>
+        <div class="scale-item"><span class="scale-label">H3</span><span style="font-family:'DM Serif Display',serif; font-size:22px; color:var(--pine);">Natural Formula</span></div>
+      </div>
+    </div>
+
+    <div class="type-card">
+      <div class="type-meta">Body · UI · Labels</div>
+      <div style="font-family:'DM Sans',sans-serif; font-size:52px; color:var(--pine); line-height:1; margin-bottom:12px; font-weight:300;">DM Sans</div>
+      <div style="font-family:'DM Sans',sans-serif; font-size:52px; color:var(--pine); line-height:1; margin-bottom:12px; font-weight:600;">Light&thinsp;/&thinsp;Bold</div>
+      <div style="font-size:13px; color:#888; margin-bottom:24px; line-height:1.6;">Use for: Body copy, ingredient lists, Amazon listing bullets, UI labels, CTA buttons, footnotes. Never use Serif for body at &lt;16px.</div>
+      <div style="font-family:'DM Sans',sans-serif; font-size:14px; color:var(--charcoal); background:var(--cream); padding:16px; border-radius:8px; line-height:1.8;">
+        Made with <strong>pineapple bromelain</strong> and <strong>soapberry saponin</strong> — two natural actives sourced responsibly from Vietnamese farms. Free from sulphates, parabens, and synthetic fragrances.
+      </div>
+
+      <div class="scale-row">
+        <div class="scale-item"><span class="scale-label">Body L</span><span style="font-size:18px; color:var(--charcoal);">Gentle. Effective. Natural.</span></div>
+        <div class="scale-item"><span class="scale-label">Body M</span><span style="font-size:15px; color:var(--charcoal);">Dermatologist-tested formula</span></div>
+        <div class="scale-item"><span class="scale-label">Caption / Label</span><span style="font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:#888;">Sulphate-free · Vegan · Cruelty-free</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ TONE OF VOICE ══ -->
+<section>
+  <div class="section-eyebrow">04 · Tone of Voice</div>
+  <h2>How RePaws speaks</h2>
+  <p class="section-sub">We write like a knowledgeable friend — warm, honest, and grounded in science. We never preach, never exaggerate, and always put the pet first.</p>
+
+  <div class="voice-pillars">
+    <div class="pillar">
+      <div class="pillar-number">01</div>
+      <div class="pillar-title">Grounded</div>
+      <div class="pillar-desc">Rooted in real science. Every claim backed by VNTEST or FDA-ready data.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-number">02</div>
+      <div class="pillar-title">Warm</div>
+      <div class="pillar-desc">Pet owners are passionate. We speak to that love, never talking down.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-number">03</div>
+      <div class="pillar-title">Transparent</div>
+      <div class="pillar-desc">We name every ingredient. No "blend", no mystery. Open about our Vietnam origins.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-number">04</div>
+      <div class="pillar-title">Purposeful</div>
+      <div class="pillar-desc">Every product reduces waste. We say it once, clearly — then show it with facts.</div>
+    </div>
+  </div>
+
+  <div class="voice-grid">
+    <div class="voice-card do">
+      <span class="voice-badge">✓ Do write this</span>
+      <p>"Your dog's coat deserves the same care you give your own. Our bromelain shampoo gently breaks down dander while you lather — rinsed clean in under two minutes."</p>
+      <cite>— Warm, specific, benefit-led</cite>
+    </div>
+    <div class="voice-card dont">
+      <span class="voice-badge">✕ Avoid this</span>
+      <p>"Revolutionary ultra-premium nano-enzyme bio-formula transforms your beloved pet's fur into a glistening masterpiece of unprecedented softness!"</p>
+      <cite>— Hyperbolic, vague, unearned</cite>
+    </div>
+    <div class="voice-card do">
+      <span class="voice-badge">✓ Do write this</span>
+      <p>"Pineapple cores that would otherwise go to landfill are cold-extracted by our partner ECOSOI into the bromelain that cleans your pet's coat."</p>
+      <cite>— Transparent origin story, no preaching</cite>
+    </div>
+    <div class="voice-card dont">
+      <span class="voice-badge">✕ Avoid this</span>
+      <p>"By choosing RePaws you're saving the planet and making a statement about who you are as a conscious consumer in today's eco-aware world."</p>
+      <cite>— Guilt-trip, self-righteous tone</cite>
+    </div>
+    <div class="voice-card do">
+      <span class="voice-badge">✓ Do write this</span>
+      <p>"Subscribe &amp; Save 15%. Ships every 30 days. Cancel any time — no hoops."</p>
+      <cite>— Direct, confident, no filler</cite>
+    </div>
+    <div class="voice-card dont">
+      <span class="voice-badge">✕ Avoid this</span>
+      <p>"We sincerely hope you will consider our very special subscription programme which may be able to potentially offer some savings..."</p>
+      <cite>— Passive, hedged, reads as unconfident</cite>
+    </div>
+  </div>
+
+  <!-- Channel-specific voice notes -->
+  <div style="background:#fff; border:1px solid var(--sand); border-radius:16px; padding:40px; margin-top:8px;">
+    <div class="section-eyebrow" style="margin-bottom:24px;">Channel voice matrix</div>
+    <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0; border:1px solid var(--sand); border-radius:12px; overflow:hidden;">
+      <div style="padding:24px; border-right:1px solid var(--sand); border-bottom:1px solid var(--sand);">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--leaf); font-weight:600; margin-bottom:10px;">Amazon listing</div>
+        <div style="font-size:13px; color:var(--charcoal); line-height:1.7;"><strong>Tone:</strong> Informative + benefit-led<br><strong>Bullets:</strong> Lead with outcome, then ingredient<br><strong>Max length:</strong> 200 chars/bullet<br><em>"Bromelain enzyme gently dissolves dander in every wash"</em></div>
+      </div>
+      <div style="padding:24px; border-right:1px solid var(--sand); border-bottom:1px solid var(--sand);">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--leaf); font-weight:600; margin-bottom:10px;">Instagram / TikTok</div>
+        <div style="font-size:13px; color:var(--charcoal); line-height:1.7;"><strong>Tone:</strong> Playful + visual-first<br><strong>Captions:</strong> Hook in line 1, story in 2–3<br><strong>Hashtags:</strong> 5 max, branded first<br><em>"Bath day just got better 🌿 #RePaws"</em></div>
+      </div>
+      <div style="padding:24px; border-bottom:1px solid var(--sand);">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--leaf); font-weight:600; margin-bottom:10px;">Email / D2C</div>
+        <div style="font-size:13px; color:var(--charcoal); line-height:1.7;"><strong>Tone:</strong> Personal, first-name<br><strong>Subject lines:</strong> 40 chars, curiosity gap<br><strong>CTA:</strong> Verb-first, single action<br><em>"Hey [Name], your dog's coat will thank you"</em></div>
+      </div>
+      <div style="padding:24px; border-right:1px solid var(--sand);">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--leaf); font-weight:600; margin-bottom:10px;">Packaging (on-pack)</div>
+        <div style="font-size:13px; color:var(--charcoal); line-height:1.7;"><strong>Tone:</strong> Editorial + concise<br><strong>Claim line:</strong> 6 words max, serif italic<br><strong>Ingredient list:</strong> INCI standard + plain-language note<br><em>"From pineapple waste to your pet's coat"</em></div>
+      </div>
+      <div style="padding:24px; border-right:1px solid var(--sand);">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--leaf); font-weight:600; margin-bottom:10px;">PR / Press release</div>
+        <div style="font-size:13px; color:var(--charcoal); line-height:1.7;"><strong>Tone:</strong> Factual + credible<br><strong>Lead:</strong> News angle first, brand second<br><strong>Quotes:</strong> PM or formulation scientist<br><em>"Figures sourced: VNTEST, USDA, CAGR data"</em></div>
+      </div>
+      <div style="padding:24px;">
+        <div style="font-size:11px; text-transform:uppercase; letter-spacing:.14em; color:var(--leaf); font-weight:600; margin-bottom:10px;">Influencer briefing</div>
+        <div style="font-size:13px; color:var(--charcoal); line-height:1.7;"><strong>Tone:</strong> Conversational, trust-first<br><strong>Must say:</strong> Bromelain source, cruelty-free<br><strong>Never say:</strong> "cures", "treats", "heals"<br><em>"Real ingredients, real results — your words"</em></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ PACKAGING DIELINE ══ -->
+<section>
+  <div class="section-eyebrow">05 · Packaging Dieline &amp; Specs</div>
+  <h2>From formula to shelf</h2>
+  <p class="section-sub">Three SKUs share a unified design system. Colour-coded by product family; typography and mark positions are fixed across all sizes.</p>
+
+  <div class="dieline-wrap">
+    <div class="dieline-header">
+      <div>
+        <div style="font-weight:600; font-size:16px; margin-bottom:8px; color:var(--pine);">Structural dieline layouts</div>
+        <div class="dieline-desc">Dielines indicate panel cuts, folds, and bleed zones. Print-ready files (.AI + .PDF) to be provided to OEM with ±0.5mm tolerance. All dimensions in mm.</div>
+      </div>
+      <div style="font-size:12px; color:#888; text-align:right; line-height:1.8;">
+        OEM: GMP/ISO 22716 certified<br>
+        Material: PET/HDPE or PCR<br>
+        Finish: Soft-touch matte laminate
+      </div>
+    </div>
+
+    <div class="sku-tabs">
+      <button class="sku-tab active" onclick="showSKU('shampoo', this)">Pet Shampoo</button>
+      <button class="sku-tab" onclick="showSKU('spray', this)">Pet Spray</button>
+      <button class="sku-tab" onclick="showSKU('balm', this)">Pet Balm</button>
+    </div>
+
+    <!-- SHAMPOO -->
+    <div class="packaging-stage visible" id="pkg-shampoo">
+      <div class="pkg-grid">
+        <div class="pkg-specs">
+          <div class="spec-block">
+            <h4>Container specs</h4>
+            <div class="spec-row">Volume <span>250 ml / 8.45 fl oz</span></div>
+            <div class="spec-row">Container <span>HDPE round bottle</span></div>
+            <div class="spec-row">Closure <span>Disc-top flip cap</span></div>
+            <div class="spec-row">Dimensions <span>Ø60 × H180 mm</span></div>
+            <div class="spec-row">Wall thickness <span>1.5 mm min</span></div>
+          </div>
+          <div class="spec-block">
+            <h4>Label specs</h4>
+            <div class="spec-row">Label type <span>Wrap-around (300°)</span></div>
+            <div class="spec-row">Label size <span>180 × 170 mm</span></div>
+            <div class="spec-row">Material <span>BOPP matte white</span></div>
+            <div class="spec-row">Print <span>CMYK + 1 spot (Pantone 343 C)</span></div>
+            <div class="spec-row">Finish <span>Soft-touch matte laminate</span></div>
+          </div>
+          <div class="spec-block">
+            <h4>Color coding — Shampoo</h4>
+            <div class="spec-row">Background <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#081C15;display:inline-block;"></span> #081C15 Pine</span></div>
+            <div class="spec-row">Mark &amp; wordmark <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#74C69D;display:inline-block;"></span> #74C69D Sage</span></div>
+            <div class="spec-row">Claim line <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#D8F3DC;display:inline-block;"></span> #D8F3DC Mist</span></div>
+            <div class="spec-row">Accent stripe <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#C8963C;display:inline-block;"></span> #C8963C Gold</span></div>
+            <div class="spec-row">Pantone equiv. <span>343 C + 871 C</span></div>
+          </div>
+          <div class="spec-block">
+            <h4>Required on-pack copy (FDA cosmetic)</h4>
+            <div class="spec-row">Net content <span>Required, front panel</span></div>
+            <div class="spec-row">Distributor name/addr <span>Required, back</span></div>
+            <div class="spec-row">Ingredients (INCI) <span>Required, back ≥6pt</span></div>
+            <div class="spec-row">Warnings <span>"For external use only"</span></div>
+            <div class="spec-row">Lot / Expiry <span>Embossed on base</span></div>
+          </div>
+        </div>
+
+        <div class="dieline-svg-wrap">
+          <!-- SHAMPOO BOTTLE DIELINE -->
+          <svg width="100%" viewBox="0 0 400 520" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="bleed" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#e0d8cc" stroke-width="1"/>
+              </pattern>
+            </defs>
+
+            <!-- Bleed zone (hatched) -->
+            <rect x="30" y="30" width="340" height="460" rx="4" fill="url(#bleed)" stroke="#ddd" stroke-width=".5" stroke-dasharray="4,2"/>
+
+            <!-- Label area - front panel -->
+            <rect x="50" y="50" width="300" height="420" rx="3" fill="#081C15"/>
+
+            <!-- Gold accent bar top -->
+            <rect x="50" y="50" width="300" height="8" fill="#C8963C"/>
+
+            <!-- Logo area -->
+            <g transform="translate(200, 130)">
+              <!-- Paw mark -->
+              <ellipse cx="0" cy="18" rx="22" ry="25" fill="#74C69D"/>
+              <ellipse cx="-20" cy="-5" rx="9" ry="11" fill="#74C69D"/>
+              <ellipse cx="-7" cy="-22" rx="8.5" ry="10.5" fill="#74C69D"/>
+              <ellipse cx="7" cy="-22" rx="8.5" ry="10.5" fill="#74C69D"/>
+              <ellipse cx="20" cy="-5" rx="9" ry="11" fill="#74C69D"/>
+            </g>
+
+            <!-- Wordmark -->
+            <text x="200" y="218" text-anchor="middle" font-family="Georgia,serif" font-size="32" fill="#D8F3DC" font-weight="400" letter-spacing="-0.5">RePaws</text>
+
+            <!-- Product name -->
+            <text x="200" y="256" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#74C69D" font-style="italic">Pet Shampoo</text>
+
+            <!-- Divider line -->
+            <line x1="130" y1="272" x2="270" y2="272" stroke="#2D6A4F" stroke-width=".5"/>
+
+            <!-- Claim line -->
+            <text x="200" y="298" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#D8F3DC" letter-spacing="1.5">BROMELAIN · SOAPBERRY</text>
+            <text x="200" y="316" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#74C69D" letter-spacing="1">NATURAL · SULPHATE-FREE</text>
+
+            <!-- Net content badge -->
+            <rect x="142" y="335" width="116" height="26" rx="13" fill="#2D6A4F"/>
+            <text x="200" y="352" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#D8F3DC" font-weight="500">250 ml / 8.45 fl oz</text>
+
+            <!-- Back panel text area (represented) -->
+            <rect x="60" y="375" width="280" height="70" rx="3" fill="#0D2B1E"/>
+            <text x="200" y="396" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#52B788" letter-spacing=".8">INGREDIENTS</text>
+            <text x="200" y="410" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#6b9d80">Aqua, Sodium Cocoyl Isethionate, Bromelain (Ananas comosus</text>
+            <text x="200" y="422" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#6b9d80">stem extract), Sapindus mukorossi pericarp extract (Saponin),</text>
+            <text x="200" y="434" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#6b9d80">Glycerin, Panthenol, Citric acid, Phenoxyethanol...</text>
+
+            <!-- Gold accent bar bottom -->
+            <rect x="50" y="462" width="300" height="8" fill="#C8963C"/>
+
+            <!-- Dimension callouts -->
+            <!-- Width arrow -->
+            <line x1="50" y1="492" x2="350" y2="492" stroke="#999" stroke-width=".5"/>
+            <line x1="50" y1="488" x2="50" y2="496" stroke="#999" stroke-width=".5"/>
+            <line x1="350" y1="488" x2="350" y2="496" stroke="#999" stroke-width=".5"/>
+            <text x="200" y="506" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#999">300 mm (label width)</text>
+
+            <!-- Height arrow -->
+            <line x1="18" y1="50" x2="18" y2="470" stroke="#999" stroke-width=".5"/>
+            <line x1="14" y1="50" x2="22" y2="50" stroke="#999" stroke-width=".5"/>
+            <line x1="14" y1="470" x2="22" y2="470" stroke="#999" stroke-width=".5"/>
+            <text x="12" y="265" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#999" transform="rotate(-90,12,265)">420 mm (label height)</text>
+
+            <!-- Bleed margin note -->
+            <text x="200" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#bbb" letter-spacing=".5">3mm BLEED ZONE — DO NOT PLACE TEXT IN HATCHED AREA</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPRAY -->
+    <div class="packaging-stage" id="pkg-spray">
+      <div class="pkg-grid">
+        <div class="pkg-specs">
+          <div class="spec-block">
+            <h4>Container specs</h4>
+            <div class="spec-row">Volume <span>150 ml / 5 fl oz</span></div>
+            <div class="spec-row">Container <span>PET trigger spray bottle</span></div>
+            <div class="spec-row">Closure <span>Trigger pump (360° valve)</span></div>
+            <div class="spec-row">Dimensions <span>Ø45 × H200 mm</span></div>
+            <div class="spec-row">Wall thickness <span>1.2 mm min</span></div>
+          </div>
+          <div class="spec-block">
+            <h4>Label specs</h4>
+            <div class="spec-row">Label type <span>Wrap-around (280°)</span></div>
+            <div class="spec-row">Label size <span>140 × 130 mm</span></div>
+            <div class="spec-row">Material <span>BOPP matte white</span></div>
+            <div class="spec-row">Print <span>CMYK + 1 spot (Pantone 364 C)</span></div>
+            <div class="spec-row">Finish <span>Soft-touch matte laminate</span></div>
+          </div>
+          <div class="spec-block">
+            <h4>Color coding — Pet Spray</h4>
+            <div class="spec-row">Background <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#F8F4EC;border:1px solid #ddd;display:inline-block;"></span> #F8F4EC Cream</span></div>
+            <div class="spec-row">Mark &amp; wordmark <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#2D6A4F;display:inline-block;"></span> #2D6A4F Leaf</span></div>
+            <div class="spec-row">Claim line <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#40916C;display:inline-block;"></span> #40916C Leaf Light</span></div>
+            <div class="spec-row">Accent stripe <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#C77B3D;display:inline-block;"></span> #C77B3D Clay</span></div>
+            <div class="spec-row">Pantone equiv. <span>364 C + 1525 C</span></div>
+          </div>
+          <div class="spec-block">
+            <h4>Spray-specific copy</h4>
+            <div class="spec-row">Primary claim <span>"Between-bath freshness"</span></div>
+            <div class="spec-row">Key actives <span>Saponin · Aloe vera</span></div>
+            <div class="spec-row">Direction <span>"Spray 15–20cm. Massage. No rinse."</span></div>
+            <div class="spec-row">Fragrance note <span>Lemongrass + green tea</span></div>
+          </div>
+        </div>
+        <div class="dieline-svg-wrap">
+          <svg width="100%" viewBox="0 0 400 420" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="bleed2" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#e0d8cc" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect x="30" y="30" width="340" height="360" rx="4" fill="url(#bleed2)" stroke="#ddd" stroke-width=".5" stroke-dasharray="4,2"/>
+            <!-- Label - cream background -->
+            <rect x="50" y="50" width="300" height="320" rx="3" fill="#F8F4EC"/>
+            <!-- Clay accent bar top -->
+            <rect x="50" y="50" width="300" height="6" fill="#C77B3D"/>
+            <!-- Logo -->
+            <g transform="translate(200, 130)">
+              <ellipse cx="0" cy="14" rx="17" ry="19" fill="#2D6A4F"/>
+              <ellipse cx="-15" cy="-4" rx="7" ry="8.5" fill="#2D6A4F"/>
+              <ellipse cx="-5" cy="-17" rx="6.5" ry="8" fill="#2D6A4F"/>
+              <ellipse cx="5" cy="-17" rx="6.5" ry="8" fill="#2D6A4F"/>
+              <ellipse cx="15" cy="-4" rx="7" ry="8.5" fill="#2D6A4F"/>
+            </g>
+            <text x="200" y="176" text-anchor="middle" font-family="Georgia,serif" font-size="26" fill="#081C15" font-weight="400" letter-spacing="-.5">RePaws</text>
+            <text x="200" y="204" text-anchor="middle" font-family="Georgia,serif" font-size="13" fill="#40916C" font-style="italic">Pet Spray</text>
+            <line x1="140" y1="218" x2="260" y2="218" stroke="#b7dfc8" stroke-width=".5"/>
+            <text x="200" y="240" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#2D6A4F" letter-spacing="1.2">SAPONIN · ALOE · NO RINSE</text>
+            <rect x="148" y="256" width="104" height="22" rx="11" fill="#E9F5EE"/>
+            <text x="200" y="271" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#2D6A4F" font-weight="600">150 ml / 5 fl oz</text>
+            <!-- Back panel -->
+            <rect x="60" y="295" width="280" height="55" rx="3" fill="#EDE8DB"/>
+            <text x="200" y="313" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#40916C" letter-spacing=".8">INGREDIENTS</text>
+            <text x="200" y="326" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#666">Aqua, Sapindus mukorossi extract (Saponin 3%), Aloe barbadensis</text>
+            <text x="200" y="337" text-anchor="middle" font-family="Arial,sans-serif" font-size="6" fill="#666">leaf juice, Glycerin, Cymbopogon flexuosus oil, Phenoxyethanol...</text>
+            <!-- Clay bottom bar -->
+            <rect x="50" y="364" width="300" height="6" fill="#C77B3D"/>
+            <!-- Dimensions -->
+            <line x1="50" y1="388" x2="350" y2="388" stroke="#999" stroke-width=".5"/>
+            <line x1="50" y1="384" x2="50" y2="392" stroke="#999" stroke-width=".5"/>
+            <line x1="350" y1="384" x2="350" y2="392" stroke="#999" stroke-width=".5"/>
+            <text x="200" y="402" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#999">300 mm (label width — 280° wrap)</text>
+            <text x="200" y="24" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#bbb" letter-spacing=".5">3mm BLEED ZONE — DO NOT PLACE TEXT IN HATCHED AREA</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- BALM -->
+    <div class="packaging-stage" id="pkg-balm">
+      <div class="pkg-grid">
+        <div class="pkg-specs">
+          <div class="spec-block">
+            <h4>Container specs</h4>
+            <div class="spec-row">Volume <span>60 ml / 2 fl oz</span></div>
+            <div class="spec-row">Container <span>PP wide-mouth jar</span></div>
+            <div class="spec-row">Closure <span>Screw cap (child-resistant)</span></div>
+            <div class="spec-row">Dimensions <span>Ø70 × H45 mm</span></div>
+            <div class="spec-row">Wall thickness <span>1.8 mm (jar body)</span></div>
+          </div>
+          <div class="spec-block">
+            <h4>Label specs (lid + wrap)</h4>
+            <div class="spec-row">Top label <span>Ø60 mm round</span></div>
+            <div class="spec-row">Side label <span>210 × 35 mm wrap</span></div>
+            <div class="spec-row">Material <span>BOPP matte kraft</span></div>
+            <div class="spec-row">Print <span>CMYK + 1 spot (Pantone 364 C)</span></div>
+            <div class="spec-row">Finish <span>Uncoated kraft look</span></div>
+          </div>
+          <div class="spec-block">
+            <h4>Color coding — Pet Balm</h4>
+            <div class="spec-row">Background <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#FAE8D4;border:1px solid #ddd;display:inline-block;"></span> #FAE8D4 Petal</span></div>
+            <div class="spec-row">Mark &amp; wordmark <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#1B4332;display:inline-block;"></span> #1B4332 Forest</span></div>
+            <div class="spec-row">Claim line <span style="display:flex;align-items:center;gap:6px;"><span style="width:14px;height:14px;border-radius:3px;background:#C8963C;display:inline-block;"></span> #C8963C Gold</span></div>
+            <div class="spec-row">Pantone equiv. <span>364 C + 871 C</span></div>
+          </div>
+          <div class="spec-block">
+            <h4>Balm-specific copy</h4>
+            <div class="spec-row">Primary claim <span>"Heal. Protect. Restore."</span></div>
+            <div class="spec-row">Key actives <span>Shea · Beeswax · Saponin</span></div>
+            <div class="spec-row">Direction <span>"Apply to paw pads or dry nose. As needed."</span></div>
+            <div class="spec-row">Texture note <span>Solid at room temp; melts on contact</span></div>
+          </div>
+        </div>
+        <div class="dieline-svg-wrap">
+          <!-- TOP LABEL + SIDE WRAP DIELINE -->
+          <svg width="100%" viewBox="0 0 400 460" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="bleed3" patternUnits="userSpaceOnUse" width="6" height="6" patternTransform="rotate(45)">
+                <line x1="0" y1="0" x2="0" y2="6" stroke="#e0d8cc" stroke-width="1"/>
+              </pattern>
+              <clipPath id="topCircle">
+                <circle cx="200" cy="140" r="100"/>
+              </clipPath>
+            </defs>
+
+            <!-- TOP LABEL (round) -->
+            <text x="200" y="25" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#aaa" letter-spacing=".5">TOP LABEL — Ø120mm (incl. 10mm bleed)</text>
+            <!-- bleed circle -->
+            <circle cx="200" cy="140" r="90" fill="url(#bleed3)" stroke="#ddd" stroke-width=".5" stroke-dasharray="3,2"/>
+            <!-- label circle -->
+            <circle cx="200" cy="140" r="78" fill="#FAE8D4"/>
+            <!-- Paw on lid -->
+            <g transform="translate(200,128)">
+              <ellipse cx="0" cy="12" rx="20" ry="22" fill="#1B4332"/>
+              <ellipse cx="-17" cy="-3" rx="8" ry="9.5" fill="#1B4332"/>
+              <ellipse cx="-6" cy="-19" rx="7" ry="8.5" fill="#1B4332"/>
+              <ellipse cx="6" cy="-19" rx="7" ry="8.5" fill="#1B4332"/>
+              <ellipse cx="17" cy="-3" rx="8" ry="9.5" fill="#1B4332"/>
+            </g>
+            <text x="200" y="178" text-anchor="middle" font-family="Georgia,serif" font-size="15" fill="#1B4332">RePaws</text>
+            <text x="200" y="197" text-anchor="middle" font-family="Georgia,serif" font-size="10" fill="#C8963C" font-style="italic">Pet Balm</text>
+
+            <!-- SIDE WRAP LABEL -->
+            <text x="200" y="268" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" fill="#aaa" letter-spacing=".5">SIDE WRAP LABEL — 220 × 42mm (incl. 3mm bleed)</text>
+
+            <!-- bleed rect -->
+            <rect x="44" y="280" width="312" height="48" rx="3" fill="url(#bleed3)" stroke="#ddd" stroke-width=".5" stroke-dasharray="3,2"/>
+            <!-- label rect -->
+            <rect x="50" y="286" width="300" height="36" rx="2" fill="#FAE8D4"/>
+            <!-- Gold accent lines -->
+            <line x1="50" y1="289" x2="350" y2="289" stroke="#C8963C" stroke-width="2"/>
+            <line x1="50" y1="319" x2="350" y2="319" stroke="#C8963C" stroke-width="2"/>
+            <!-- Content on side label -->
+            <text x="80" y="308" text-anchor="start" font-family="Georgia,serif" font-size="11" fill="#1B4332">RePaws · Pet Balm</text>
+            <text x="200" y="308" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#888" letter-spacing=".8">SHEA · BEESWAX · SAPONIN · 60ml</text>
+            <text x="330" y="308" text-anchor="end" font-family="Arial,sans-serif" font-size="7" fill="#C8963C" font-weight="600">HEAL · PROTECT · RESTORE</text>
+
+            <!-- Ingredient note -->
+            <rect x="50" y="345" width="300" height="75" rx="3" fill="#FFF5EC" stroke="#f0dcc0" stroke-width=".5"/>
+            <text x="200" y="365" text-anchor="middle" font-family="Arial,sans-serif" font-size="7" fill="#C8963C" letter-spacing=".8">INGREDIENTS (BASE LABEL — back of jar)</text>
+            <text x="200" y="380" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#555">Butyrospermum parkii (shea butter)*, Cera alba (beeswax),</text>
+            <text x="200" y="392" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#555">Sapindus mukorossi extract (Saponin 1%), Cocos nucifera oil*,</text>
+            <text x="200" y="404" text-anchor="middle" font-family="Arial,sans-serif" font-size="6.5" fill="#555">Tocopherol (Vit E), Lavandula angustifolia oil.  *Organic</text>
+
+            <!-- Dimension callouts side label -->
+            <line x1="50" y1="440" x2="350" y2="440" stroke="#999" stroke-width=".5"/>
+            <line x1="50" y1="436" x2="50" y2="444" stroke="#999" stroke-width=".5"/>
+            <line x1="350" y1="436" x2="350" y2="444" stroke="#999" stroke-width=".5"/>
+            <text x="200" y="454" text-anchor="middle" font-family="Arial,sans-serif" font-size="8" fill="#999">220 mm side label wrap</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Print production notes -->
+  <div class="print-grid">
+    <div class="print-card">
+      <h4>File delivery to OEM</h4>
+      <ul>
+        <li>Adobe Illustrator .AI (CS6+), outlined fonts</li>
+        <li>Print-ready PDF/X-4 (ISO 15930-7)</li>
+        <li>Separated CMYK + spot color layers</li>
+        <li>3mm bleed on all edges</li>
+        <li>All links embedded; no RGB elements</li>
+      </ul>
+    </div>
+    <div class="print-card">
+      <h4>Colour management</h4>
+      <ul>
+        <li>Color profile: Fogra39 (ISO Coated v2)</li>
+        <li>Max ink density: 320% total</li>
+        <li>Pantone 343 C → CMYK proxy: C86 M22 Y77 K8</li>
+        <li>Pantone 871 C (Gold) metallic — specify to printer</li>
+        <li>Soft-proof required before print approval</li>
+      </ul>
+    </div>
+    <div class="print-card">
+      <h4>Sustainability print specs</h4>
+      <ul>
+        <li>Soy-based inks or water-based flexo</li>
+        <li>FSC-certified secondary packaging (carton)</li>
+        <li>PCR content ≥30% on HDPE bottles</li>
+        <li>Removable label adhesive for recycling</li>
+        <li>Scan: QR code links to ingredient sourcing page</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="foot-brand">RePaws</div>
+  <div>Brand Identity System v1.0 · D3 Deliverable · RPW-2025-PMF-01 · GreenLeaf Vietnam JSC × ECOSOI Vietnam</div>
+  <div>Approved Q3/2025</div>
+</footer>
+
+<script>
+function showSKU(skuId, btn) {
+  document.querySelectorAll('.packaging-stage').forEach(el => el.classList.remove('visible'));
+  document.querySelectorAll('.sku-tab').forEach(el => el.classList.remove('active'));
+  document.getElementById('pkg-' + skuId).classList.add('visible');
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>
